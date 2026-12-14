@@ -5,6 +5,7 @@ A small demo orders API for the fictional Acme Coffee shop. All data is dummy da
 ## Endpoints
 
 - `GET /orders`: list orders
+- `GET /orders/{id}`: get one order
 - `POST /orders`: create an order
 
 ## Run it
@@ -13,3 +14,7 @@ A small demo orders API for the fictional Acme Coffee shop. All data is dummy da
 npm install
 npm start
 ```
+
+## Shipping
+
+Orders over $25 ship free. Smaller orders pay a $3.50 shipping fee.
