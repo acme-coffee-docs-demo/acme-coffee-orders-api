@@ -17,4 +17,4 @@ npm start
 
 ## Shipping
 
-Orders over $25 ship free. Smaller orders pay a $3.50 shipping fee.
+Orders over $30 ship free. Smaller orders pay a $3.50 shipping fee.
