@@ -1,4 +1,4 @@
-:root{--bg:#f6f6f4;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;--accent:#2f6f4e;--header:#e9ecef;--header-ink:#1f2328}
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e7eb;--accent:#2f6f4e;--header:#4b2e1e;--header-ink:#fff8f0}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--header);color:var(--header-ink);padding:18px 32px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
 header .brand{font-weight:700;font-size:20px}header a{color:inherit;font-size:14px;text-decoration:none;cursor:pointer}
