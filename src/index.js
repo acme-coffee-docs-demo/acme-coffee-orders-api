@@ -1,7 +1,7 @@
 // Demo orders API for Acme Coffee. Dummy data only.
 const http = require("http");
 
-const FREE_SHIPPING_THRESHOLD = 25;
+const FREE_SHIPPING_THRESHOLD = 30;
 const SHIPPING_FEE = 3.5;
 
 const orders = [
@@ -10,7 +10,7 @@ const orders = [
   { id: 3, item: "Beans subscription", subtotal: 32.0 },
 ];
 
-// Orders over $25 ship free.
+// Orders over $30 ship free.
 function withShipping(order) {
   const shipping = order.subtotal > FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
   return { ...order, shipping, total: order.subtotal + shipping };
