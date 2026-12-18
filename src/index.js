@@ -22,6 +22,13 @@ function withShipping(order) {
 http
   .createServer((req, res) => {
     res.setHeader("Content-Type", "application/json");
+    let raw = "";
+    req.on("data", (chunk) => { raw += chunk; });
+    req.on("end", () => handle(req, res, raw));
+  })
+  .listen(3000);
+
+function handle(req, res, raw) {
     const byId = req.url.match(/^\/orders\/(\d+)$/);
     if (req.method === "GET" && req.url === "/orders") {
       res.end(JSON.stringify(orders.map(withShipping)));
@@ -40,11 +47,14 @@ http
         res.end(JSON.stringify({ error: "Gift subscriptions are not available yet" }));
         return;
       }
+      // Scheduled gift delivery: the buyer can choose a future delivery date with scheduledFor (YYYY-MM-DD).
+      let body = {};
+      try { body = raw ? JSON.parse(raw) : {}; } catch (e) { body = {}; }
+      const scheduledFor = typeof body.scheduledFor === "string" ? body.scheduledFor : null;
       res.statusCode = 201;
-      res.end(JSON.stringify({ gift: { id: "gift_1001", plan: "Duo", months: 3, status: "scheduled" } }));
+      res.end(JSON.stringify({ gift: { id: "gift_1001", plan: "Duo", months: 3, status: "scheduled", scheduledFor } }));
     } else {
       res.statusCode = 404;
       res.end(JSON.stringify({ error: "Not found" }));
     }
-  })
-  .listen(3000);
+}
