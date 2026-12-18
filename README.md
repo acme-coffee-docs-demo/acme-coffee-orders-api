@@ -8,6 +8,12 @@ A small demo orders API for the fictional Acme Coffee shop. All data is dummy da
 - `GET /orders/{id}`: get one order
 - `POST /orders`: create an order
 
+## Gift subscriptions (behind flag)
+
+Gift subscriptions let a customer buy a coffee subscription as a gift. The feature is behind the `gift_subscriptions` flag (`GIFT_SUBSCRIPTIONS_ENABLED`, default `false`), so it is off for everyone until launch.
+
+- `POST /gifts`: buy a gift subscription. Returns `404` while the flag is off.
+
 ## Run it
 
 ```bash

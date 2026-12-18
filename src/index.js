@@ -4,6 +4,9 @@ const http = require("http");
 const FREE_SHIPPING_THRESHOLD = 25;
 const SHIPPING_FEE = 3.5;
 
+// Gift subscriptions (feature flag "gift_subscriptions"): off for everyone until launch.
+const GIFT_SUBSCRIPTIONS_ENABLED = false;
+
 const orders = [
   { id: 1, item: "Flat white", subtotal: 4.5 },
   { id: 2, item: "Cold brew", subtotal: 5.0 },
@@ -30,6 +33,15 @@ http
         return;
       }
       res.end(JSON.stringify(withShipping(order)));
+    } else if (req.method === "POST" && req.url === "/gifts") {
+      // While the gift_subscriptions flag is off, gift orders are not available.
+      if (!GIFT_SUBSCRIPTIONS_ENABLED) {
+        res.statusCode = 404;
+        res.end(JSON.stringify({ error: "Gift subscriptions are not available yet" }));
+        return;
+      }
+      res.statusCode = 201;
+      res.end(JSON.stringify({ gift: { id: "gift_1001", plan: "Duo", months: 3, status: "scheduled" } }));
     } else {
       res.statusCode = 404;
       res.end(JSON.stringify({ error: "Not found" }));
